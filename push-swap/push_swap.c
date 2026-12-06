@@ -6,7 +6,7 @@
 /*   By: brancari <brancari@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:35:52 by brancari          #+#    #+#             */
-/*   Updated: 2026/12/06 13:52:28 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/06 15:07:28 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
  
@@ -39,11 +39,33 @@ int main(int ac, char **av)
 		}
 		i++;
     }
-	stack *tmp = stack_a;
-	while (tmp != NULL)
+
+	/* for test evrey method i did
+	 *
+		stack* tmp = stack_a;
+		while (tmp != NULL)
+		{
+			printf("stack_a = %d stack_b = %p\n",*tmp->val, stack_b->val);
+			stack_b = stack_b->ptr;
+			tmp = tmp->ptr;
+		}
+	*/
+}
+
+int	is_sorted(stack *b)
+{
+	stack *tmp;
+
+	if (!b)
+		return (0);
+	tmp = b;
+	while (!tmp)
 	{
-		printf("stack_a = %d stack_b = %p\n",*tmp->val, stack_b->val);
-		stack_b = stack_b->ptr;
+		if (tmp->val > tmp->ptr->val)
+			return (0);
 		tmp = tmp->ptr;
 	}
+	return (1);
 }
+
+
