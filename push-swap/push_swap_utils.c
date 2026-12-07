@@ -31,6 +31,7 @@ int	ft_atoi(const char *nptr)
 
 stack	*lstnew(int *val)
 {
+
 	stack	*newelment;
 
 	newelment = malloc(sizeof(stack));
@@ -47,4 +48,41 @@ void	lstaddfront(stack **start, stack *new)
 		return ;
 	new->ptr = *start;
 	*start = new;
+}
+
+void	create_stacks(stack **stack_a, stack **stack_b, char **av, int ac)
+{
+	int		i;
+	stack	*node_b;
+	stack	*node_a;
+
+	i = 1;
+	while (i < ac)
+	{
+		int *content = malloc(sizeof(int));
+		if (!content)
+			return ;
+		*content = ft_atoi(av[i]);
+		node_a = lstnew(content);
+		node_b = lstnew(NULL);
+		if (!node_a || !node_b)
+			return ;
+		lstaddfront(stack_a, node_a);
+		lstaddfront(stack_b, node_b);
+		i++;
+	}
+}
+
+int	ft_strncmp(const char *s1, const char *s2, size_t n)
+{
+	size_t	i;
+
+	i = 0;
+	while (i < n && (s1[i] || s2[i]))
+	{
+		if (s1[i] != s2[i])
+			return ((unsigned char )s1[i] - (unsigned char )s2[i]);
+		i++;
+	}
+	return (0);
 }

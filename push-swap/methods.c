@@ -6,7 +6,7 @@
 /*   By: brancari <brancari@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:13:05 by brancari          #+#    #+#             */
-/*   Updated: 2026/12/06 15:07:32 by brancari         ###   ########.fr       */
+/*   Updated: 2026/12/07 10:18:48 by brancari         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,3 +26,14 @@ void	swap(stack **s)
 	*s = second;
 }
 
+void	push(stack **from, stack **to)
+{
+	stack	*tmp;
+
+	if (!from || !*from)
+		return ;
+	tmp = *from;
+	*from = (*from)->ptr;
+	tmp->ptr = *to;
+	*to = tmp;
+}
